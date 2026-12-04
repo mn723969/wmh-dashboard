@@ -638,7 +638,7 @@ function rMap(){proj();const M=mData(),{ind,data,st}=M,dir=ind.dir;
   const ck=S.mind+'|'+S.pop+'|'+S.lvl;if(!JK[ck])JK[ck]=jenks(Object.values(data).filter(Boolean).map(v=>v[0]),5);const br=JK[ck];
   const pal=M.ctx?PALC:dir===-1?PALS:PAL;const cls=v=>v==null?-1:br.filter(b=>v>b).length;MS={M,br,pal,cls};
   const ctx=D.map.ctx,need=D.map.need,mod=D.map.mod;
-  let h=`<section class="pane"><h2>Where is need high and maternity care thin?</h2><p class="lede">County and neighborhood estimates for women, with maternity care, primary care, behavioral health, food and housing resources on top. Click a county for its numbers and resources; search for one by name.</p>
+  let h=`<section class="pane"><p class="lede">County and neighborhood estimates for women, with maternity care, primary care, behavioral health, food and housing resources on top. Click a county for its numbers and resources; search for one by name.</p>
   <div class="mx ${S.dc?'dc':''}" id="mx"><svg class="map" id="msvg" viewBox="0 0 ${PRJ.W} ${PRJ.H}" role="img" aria-label="Map of Arkansas counties"></svg>
   <div class="mx-search fl"><input id="msrch" list="mcl" placeholder="Search a county" aria-label="Search a county"><datalist id="mcl">${D.shapes.county.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist><button id="mgo" type="button">Find</button></div>
   <div class="mx-card fl" id="mcard" hidden></div>
