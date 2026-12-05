@@ -422,8 +422,8 @@ function rOv(){
   const brk=['sinsur','doc12'].map(k=>E[k]);kf.push(`Bright spot: ${pc(brk[0].e,0)} have health insurance and ${pc(brk[1].e,0)} saw a provider in the past year. When care is in reach, ${noun} use it.`);
   h+=`<div class="hl"><h3>Key findings</h3><ul>${kf.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   // stressors & supports
-  h+=`<div class="head"><h3>Stressors and supports</h3><p>${v==='w'?'Bars show Arkansas women 18+; whiskers are 95% confidence intervals. Comparisons with men are on the Gender differences tab.':`Bars show ${esc(noun)}; the navy tick marks all women 18+. * marks a significant difference. Whiskers are 95% confidence intervals.`}</p></div><div class="grid2">`;
-  [['Physical health','Stressors · physical health','How common are chronic conditions?'],['Behavioral health','Stressors · behavioral health','How many face mental health or substance challenges?'],['Social determinants','Stressors · social determinants','How many face money, food and transportation strain?'],['Health care','Supports · health care','Can women get care?']].forEach(([dom,sub,q])=>{
+  h+=`<div class="grid2">`;
+  [['Physical health','Physical health','How common are chronic conditions?'],['Behavioral health','Behavioral health','How many face mental health or substance challenges?'],['Social determinants','Social determinants','How many face money, food and transportation strain?'],['Health care','Health care','Can women get care?']].forEach(([dom,sub,q])=>{
     const ks=D.ind.filter(i=>i.dom===dom).map(i=>i.k).sort((a,b)=>E[b].e-E[a].e);
     const xi=exBars(ks,E,noun,cl||'');
     {const ip=ks.map(k=>{const r=(E[k].g.pov||[]).filter(x=>x.e!=null);return r.length>1?[k,r[0],r[r.length-1]]:null}).filter(Boolean).sort((a,b)=>Math.abs(b[1].e-b[2].e)-Math.abs(a[1].e-a[2].e))[0];
