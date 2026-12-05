@@ -69,6 +69,7 @@ h3{font-size:1.08rem;margin:0 0 4px;line-height:1.3}
 .card.sup{border-top-color:var(--sup)}.card.men{border-top-color:var(--men)}
 .card .sub{font-size:.8rem;font-weight:700;color:var(--brand)}
 .card.sup .sub{color:var(--sup)}
+.card h3.domh{font-size:1.5rem;color:var(--brand);margin:2px 0 10px;line-height:1.25}.card.sup h3.domh{color:var(--sup)}
 .card p.note{font-size:.88rem;color:var(--text2);margin:2px 0 10px}
 .rows{display:grid;grid-template-columns:minmax(120px,38%) minmax(0,1fr) auto;gap:5px 10px;align-items:center}
 .rl{font-size:.88rem;line-height:1.2}
@@ -422,14 +423,14 @@ function rOv(){
   const brk=['sinsur','doc12'].map(k=>E[k]);kf.push(`Bright spot: ${pc(brk[0].e,0)} have health insurance and ${pc(brk[1].e,0)} saw a provider in the past year. When care is in reach, ${noun} use it.`);
 
   // stressors & supports
-  h+=`<div class="grid2">`;
+  h+=`<div class="grid2" style="margin-top:28px">`;
   [['Physical health','Physical health','How common are chronic conditions?'],['Behavioral health','Behavioral health','How many face mental health or substance challenges?'],['Social determinants','Social determinants','How many face money, food and transportation strain?'],['Health care','Health care','Can women get care?']].forEach(([dom,sub,q])=>{
     const ks=D.ind.filter(i=>i.dom===dom).map(i=>i.k).sort((a,b)=>E[b].e-E[a].e);
     const xi=exBars(ks,E,noun,cl||'');
     {const ip=ks.map(k=>{const r=(E[k].g.pov||[]).filter(x=>x.e!=null);return r.length>1?[k,r[0],r[r.length-1]]:null}).filter(Boolean).sort((a,b)=>Math.abs(b[1].e-b[2].e)-Math.abs(a[1].e-a[2].e))[0];
      if(ip)xi.splice(1,0,`Widest poverty gap: ${LB(ip[0])}, ${pc(ip[1].e,0)} ${esc(ip[1].k.toLowerCase())} vs. ${pc(ip[2].e,0)} at ${esc(ip[2].k.toLowerCase())}.`)}
     if(dom==='Health care')xi.push(`These are supports: higher bars are better. Telehealth and mental health care are shown without a better or worse label, because use depends on need.`);
-    h+=`<div class="card ${dom==='Health care'?'sup':''}"><div class="sub">${sub}</div><h3>${q} ${info(q,xi,READ_BARS)}</h3>${barPanel(ks,E,{cmp:v!=='w',lab:CAP(noun),clab:AW})}</div>`});
+    h+=`<div class="card ${dom==='Health care'?'sup':''}"><h3 class="domh">${sub} ${info(sub,xi,READ_BARS)}</h3>${barPanel(ks,E,{cmp:v!=='w',lab:CAP(noun),clab:AW})}</div>`});
   h+='</div>';
   // gaps
   const gopts=gk.map(k=>[k,D.groups[k]]);if(!gopts.find(g=>g[0]===S.ovg))S.ovg=gopts[0][0];
