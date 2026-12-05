@@ -420,7 +420,7 @@ function rOv(){
   const rc=E.q26_12.g.race;if(rc){const b=rc.find(r=>r.k==='Black'),wh=rc.find(r=>r.k==='White');if(b&&wh&&b.e!=null)kf.push(`Hypertension affects ${pc(b.e,0)} of Black ${noun} and ${pc(wh.e,0)} of White ${noun}.`)}
   const rr=E.depress9.g.rural;if(rr)kf.push(`Depressive symptoms: ${pc(rr[0].e,0)} of rural and ${pc(rr[1].e,0)} of urban ${noun}${sig(rr[0].p)?'':' (not a significant difference)'}.`);
   const brk=['sinsur','doc12'].map(k=>E[k]);kf.push(`Bright spot: ${pc(brk[0].e,0)} have health insurance and ${pc(brk[1].e,0)} saw a provider in the past year. When care is in reach, ${noun} use it.`);
-  h+=`<div class="hl"><h3>Key findings</h3><ul>${kf.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+
   // stressors & supports
   h+=`<div class="grid2">`;
   [['Physical health','Physical health','How common are chronic conditions?'],['Behavioral health','Behavioral health','How many face mental health or substance challenges?'],['Social determinants','Social determinants','How many face money, food and transportation strain?'],['Health care','Health care','Can women get care?']].forEach(([dom,sub,q])=>{
