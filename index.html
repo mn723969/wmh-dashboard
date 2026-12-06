@@ -609,8 +609,8 @@ const IC={
   map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>'};
 const ico=(k,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const BK=[
-  {k:'mat',l:'Maternity care',c:'#9D2235',bg:'#F6DDE2',src:'OB-GYN sites: AR-COMPASS provider layer. Hospitals: CMS. Closed labor and delivery units: news reports, 2020–2026.',
-   ls:[['noob','Counties with no OB-GYN','#9D2235','hatch'],['ob','OB-GYN practice sites','#E11D48','c'],['ld','Hospitals with labor and delivery','#FACC15','c'],['hosp','Hospitals','#2563EB','c']]},
+  {k:'mat',l:'Maternity care',c:'#9D2235',bg:'#F6DDE2',src:'OB-GYN sites: AR-COMPASS provider layer. Hospitals: CMS. Hospitals with labor and delivery: Arkansas Money &amp; Politics, as of July 2026.',
+   ls:[['noob','Counties with no OB-GYN','#9D2235','hatch'],['ob','OB-GYN practice sites','#E11D48','c'],['ld','Hospitals with labor and delivery','#FACC15','star'],['hosp','Hospitals','#2563EB','c']]},
   {k:'pc',l:'Primary care & public health',c:'#1F7A6B',bg:'#DCEFEA',src:'AR-COMPASS healthcare access and primary care provider layers (HRSA, CMS, ADH, NPPES). Practice sites group clinicians at one address.',
    ls:[['pcp','Primary care practice sites','#10B981','c'],['fqhc','Community health centers (FQHC)','#0EA5E9','c'],['rhc','Rural health clinics','#22C55E','c'],['free','Free & charitable clinics','#F59E0B','c'],['lhu','Local health units','#F97316','c'],['urgent','Urgent care','#64748B','c']]},
   {k:'bh',l:'Behavioral health & substance use',c:'#6B4FA0',bg:'#ECE6F5',src:'AR-COMPASS behavioral health layers (SAMHSA locator, DHS, licensing boards, NPPES), updated Oct 2026.',
@@ -629,7 +629,9 @@ function lyPts(k){const P=D.points;
   if(k==='closed')return P.hosp.filter(p=>p[5]).map(p=>[p[0],p[1],p[2],p[3],`Labor and delivery unit closed ${p[5]}`,p[p.length-1]]);
   return D.res[k]||[]}
 const CNT={};function cntBy(k){if(!CNT[k]){const o={};lyPts(k).forEach(p=>{o[p[5]]=(o[p[5]]||0)+1});CNT[k]=o}return CNT[k]}
+const starD=(x,y,R)=>{x=+x;y=+y;let d='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?R*.45:R;d+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(2)+' '+(y+rr*Math.sin(a)).toFixed(2)}return d+'Z'};
 function mark(sh,x,y,r,c){x=+x;y=+y;const sw=(r*.35).toFixed(2);
+  if(sh==='star')return`<path d="${starD(x,y,r*1.35)}" fill="${c}" stroke="#1F1F23" stroke-width="${(r*.22).toFixed(2)}" stroke-linejoin="round"`;
   if(sh==='s')return`<rect x="${(x-r*.9).toFixed(1)}" y="${(y-r*.9).toFixed(1)}" width="${(r*1.8).toFixed(1)}" height="${(r*1.8).toFixed(1)}" fill="${c}" stroke="#FFF" stroke-width="${sw}"`;
   if(sh==='d')return`<path d="M${x} ${(y-r*1.2).toFixed(1)}L${(x+r*1.2).toFixed(1)} ${y}L${x} ${(y+r*1.2).toFixed(1)}L${(x-r*1.2).toFixed(1)} ${y}Z" fill="${c}" stroke="#FFF" stroke-width="${sw}"`;
   if(sh==='t')return`<path d="M${x} ${(y-r*1.25).toFixed(1)}L${(x+r*1.15).toFixed(1)} ${(y+r*.85).toFixed(1)}L${(x-r*1.15).toFixed(1)} ${(y+r*.85).toFixed(1)}Z" fill="${c}" stroke="#FFF" stroke-width="${sw}"`;
@@ -694,7 +696,7 @@ function inView(p){const[x,y]=PRJ.f(p[0],p[1]);return x>=VB[0]&&x<=VB[0]+VB[2]&&
 function drawPts(){const G=$('gpts'),svg=$('msvg');if(!G)return;const k=Math.max(VB[2]/(svg.clientWidth||1000),VB[3]/(svg.clientHeight||900));let g='';const cell=44*k;
   const order=['dollar','pcp','psy','groc','pantry','mh','afford','util','phous','shelter','rhc','urgent','free','lhu','fqhc','sud','moud','cmhc','crisis','hosp','ob','ld'];
   order.forEach(lk=>{if(!S.lay[lk])return;const L=LYR[lk];const P=lyPts(lk).filter(inView);
-    if(lk==='ld'){const r=7.5*k;P.forEach(p=>{const[x,y]=PRJ.f(p[0],p[1]);const tt=esc(`<b>${esc(p[2])}</b><br>${esc(p[4])}${p[3]?' · '+esc(p[3]):''}`);g+=`<circle class="pt" cx="${x}" cy="${y}" r="${r.toFixed(2)}" fill="#FACC15" stroke="#1F1F23" stroke-width="${(2*k).toFixed(2)}" data-p="${tt}"/>`});return}
+    if(lk==='ld'){const zr=VB[2]/PRJ.W,r=(zr>0.6?4.8:zr>0.3?5.6:6.4)*k;P.forEach(p=>{const[x,y]=PRJ.f(p[0],p[1]);const tt=esc(`<b>${esc(p[2])}</b><br>${esc(p[4])}${p[3]?' · '+esc(p[3]):''}`);g+=`<path class="pt" d="${starD(x,y,r*1.45)}" fill="#FACC15" stroke="#1F1F23" stroke-width="${(1.3*k).toFixed(2)}" stroke-linejoin="round" data-p="${tt}"/>`});return}
     if(lk==='closed'){const r=7*k;P.forEach(p=>{const[x,y]=PRJ.f(p[0],p[1]);const tt=esc(`<b>${esc(p[2])}</b><br>${esc(p[4])}${p[3]?' · '+esc(p[3]):''}`);g+=`<g class="pt" data-p="${tt}"><circle cx="${x}" cy="${y}" r="${r.toFixed(2)}" fill="#FFF" stroke="#111" stroke-width="${(2*k).toFixed(2)}"/>${mark('x',x,y,r*.5,'#111')}/></g>`});return}
     const zr=VB[2]/PRJ.W,dense=['pcp','dollar','psy','groc','pantry','mh'].includes(lk),r=(dense?(zr>0.6?3.6:zr>0.3?4.6:5.5):(zr>0.6?4.8:zr>0.3?5.6:6.4))*k;
     P.forEach(p=>{const[x,y]=PRJ.f(p[0],p[1]);const tt=esc(`<b>${esc(p[2])}</b><br>${esc(p[4])}${p[3]?' · '+esc(p[3]):''}`);
