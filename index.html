@@ -152,7 +152,7 @@ table.dt td.sec{background:#F1E3E6;font-weight:700;font-size:.82rem;color:var(--
 .legend.big .sw{width:20px;height:20px;border-radius:4px}
 #gpts .pt,#gpts .cl{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4));cursor:pointer}
 .loading{padding:40px 0;color:var(--text2)}
-.mx{position:relative;height:clamp(600px,80vh,860px);border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#ECEEF1;margin-top:12px}
+.mx{position:relative;height:clamp(680px,92vh,1080px);border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#ECEEF1;margin-top:12px}
 .mx svg.map{position:absolute;left:0;top:0;width:calc(100% - 352px);height:100%;cursor:grab;touch-action:none;display:block}
 .mx.dc svg.map{width:calc(100% - 70px)}
 .fl{background:#FFF;border-radius:12px;box-shadow:0 2px 12px rgba(20,20,30,.14)}
@@ -225,11 +225,11 @@ table.dt td.sec{background:#F1E3E6;font-weight:700;font-size:.82rem;color:var(--
 .lyr input{margin:0;accent-color:var(--bc)}
 @media (max-width:820px){
  .mx{height:auto;overflow:visible;background:none;border:0;border-radius:0}
- .mx svg.map,.mx.dc svg.map{position:relative;width:100%;height:62vh;min-height:360px;border:1px solid var(--border);border-radius:12px;background:#ECEEF1}
+ .mx svg.map,.mx.dc svg.map{position:relative;width:100%;height:75vh;min-height:420px;border:1px solid var(--border);border-radius:12px;background:#ECEEF1}
  .mx-drawer,.mx.dc .mx-drawer{position:static;width:auto;margin-top:12px;box-shadow:none;border:1px solid var(--border);overflow:visible;display:block;padding:10px 12px}
  .mx.dc .mx-drawer .rail{display:inline-grid;margin:2px}
  .mx-legend,.mx.dc .mx-legend{position:static;max-width:none;margin-top:10px;box-shadow:none;border:1px solid var(--border)}
- .mx-zoom,.mx.dc .mx-zoom{right:10px;bottom:auto;top:calc(max(62vh,360px) - 118px)}
+ .mx-zoom,.mx.dc .mx-zoom{right:10px;bottom:auto;top:calc(max(75vh,420px) - 118px)}
  .mx-card{position:static;width:auto;margin-top:10px;box-shadow:none;border:1px solid var(--border);position:relative}
 }
 
@@ -645,8 +645,7 @@ function rMap(){proj();const M=mData(),{ind,data,st}=M,dir=ind.dir;
   <div class="mx-card fl" id="mcard" hidden></div>
   <div class="mx-legend fl" id="mleg"></div>
   <div class="mx-zoom"><button id="zre" class="fl" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg></button><div class="fl zz"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
-  <aside class="mx-drawer fl" id="mdr"></aside></div>
-  <div style="margin-top:16px" id="mbelow"></div></section>`;
+  <aside class="mx-drawer fl" id="mdr"></aside></div></section>`;
   $('main').innerHTML=h;
   const svg=$('msvg');if(!VB)VB=[0,0,PRJ.W,PRJ.H];svg.setAttribute('viewBox',VB.join(' '));
   // ---- base layer
@@ -779,9 +778,7 @@ function exMap(){const M=MS.M,{data,st,ind}=M,ctx=D.map.ctx;const ar=Object.entr
     const per=(cs,k)=>{const n=cs.reduce((s,c)=>s+(cntBy(k)[c]||0),0),w=cs.reduce((s,c)=>s+ctx[c].w18,0);return n/w*10000};
     const kk=act.slice(0,3);I.push(`Sites per 10,000 women in the highest fifth of counties vs. the lowest fifth: ${kk.map(k=>`${esc(lc(LYR[k].l))} ${per(top,k).toFixed(1)} vs. ${per(bot,k).toFixed(1)}`).join('; ')}.`)}
   return info(ind.label+': the pattern',I,M.ctx?'Census and ALICE estimates for all households.':'Model-based small-area estimates. A single county or tract is less certain than its colour suggests; faded areas have wide intervals.')}
-function drawBelow(){const B=$('mbelow');if(!B)return;let h='';
-  h+=`<div class="panel small"><h4 style="font-size:.95rem">About the map</h4><p style="margin:0 0 6px">${S.pop!=='w'&&S.pop!=='r'&&!S.need?'Mothers and single mothers are shown for ages 18–44 until the all-ages estimates are finished. ':''}Survey measures are model-based small-area estimates (multilevel regression and poststratification); areas with wide intervals are faded. Community context measures come from the American Community Survey and United For ALICE.</p><p style="margin:0">Resource layers come from AR-COMPASS and HEAL inventories, updated October 2026. Sites are shown where they are, not where they serve: a clinic near a county line may serve both sides. Listing does not mean a site is accepting new patients. A full list of birthing hospitals is being added.</p></div>`;
-  B.innerHTML=h;B.onclick=e=>{const r=e.target.closest('[data-go]');if(r){S.selc=r.dataset.go;rMap();$('mx').scrollIntoView({behavior:'smooth',block:'start'})}}}
+function drawBelow(){}
 // ------------------------------------------------ Explore
 function rData(){const v=S.dv,E=D.est[v];const gks=Object.keys(E.q26_12.g);if(!gks.includes(S.dg))S.dg=gks[0];const lev=E.q26_12.g[S.dg].map(r=>r.k);
   const dI=[`Each row is one measure for ${esc(D.views[v].label.toLowerCase())}; the small numbers under each estimate are its 95% confidence interval.`,`The second column is the comparison group (${esc(D.views[v].cmp)}). A * there means ${esc(VNOUN[v])} differ significantly from that group.`,`In the group columns, * means that group differs significantly from the other groups combined. A dash means fewer than 30 respondents.`,`Two groups whose intervals overlap heavily are unlikely to differ in a meaningful way.`];
