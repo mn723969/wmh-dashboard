@@ -752,9 +752,9 @@ function drawDrawer(){const M=MS.M,{ind,st}=M,dr=$('mdr');if(!dr)return;
 }
 function drawLegend(){const L=$('mleg');if(!L)return;const M=MS.M;const act=Object.keys(LYR).filter(k=>S.lay[k]&&LYR[k].b!=='map');
   let h=S.need?`<div class="lgt"><b>Maternity care access</b><span class="small"> · March of Dimes, 2024 data · county</span></div><div class="lgp">${MODL.map((l,i)=>`<span><i class="mq" style="background:${MODC[i]}"></i>${l}</span>`).join('')}</div>`:
-   `<div class="lgt"><b>${esc(M.ind.label)}</b><span class="small"> · ${M.ctx?'context':esc(POPL[S.pop])} · ${S.lvl==='county'?'County':'Tract'}</span></div>`;
-  if(act.length&&!S.selc)h+=`<div class="lgp">${act.map(k=>`<span>${swatch(k)}${esc(LYR[k].l)}</span>`).join('')}</div>`;else if(act.length)h+=`<div class="small" style="margin-top:4px">${act.length} resource layer${act.length>1?'s':''} on · close the county card to see the key</div>`;
-  L.innerHTML=h;
+   '';
+  if(act.length&&!S.selc)h+=`<div class="lgp" style="margin-top:0">${act.map(k=>`<span>${swatch(k)}${esc(LYR[k].l)}</span>`).join('')}</div>`;else if(act.length)h+=`<div class="small" style="margin-top:4px">${act.length} resource layer${act.length>1?'s':''} on · close the county card to see the key</div>`;
+  L.innerHTML=h;L.hidden=!h;
   const n=$('niv');if(n){const b=BK.find(b=>b.k===S.bk);if(b)n.textContent=fmt(b.ls.filter(([k])=>S.lay[k]&&LYR[k].sh!=='hatch').reduce((s,[k])=>s+lyPts(k).filter(inView).length,0))}}
 function showCard(c){const C=$('mcard');if(!C)return;const o=D.map.ctx[c],M=MS.M,v=M.data[c];
   const rows=BK.filter(b=>b.k!=='map').map(b=>{const n=b.ls.filter(([k])=>k!=='noob'&&k!=='closed').reduce((s,[k])=>s+(cntBy(k)[c]||0),0);return`<div class="crw"><span class="bki sm" style="color:${b.c};background:${b.bg}">${ico(b.k,14)}</span><span>${esc(b.l)}</span><b>${n}</b></div>`}).join('');
