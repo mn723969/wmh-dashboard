@@ -639,6 +639,7 @@ function swatch(k){const L=LYR[k];if(L.sh==='road')return`<svg class="lsw" viewB
   return`<svg class="lsw" viewBox="0 0 16 16" aria-hidden="true">${mark(L.sh,8,8,L.sh==='x'?4.5:L.sh==='plus'?5:5,L.c)}/></svg>`}
 let VB=null,drag=null,MS=null;
 const cName=id=>D.shapes.county.find(x=>x.id===id).name;
+const DEFVB=()=>[-PRJ.W*.05,-PRJ.H*.11,PRJ.W*1.1,PRJ.H*1.1];
 function rMap(){proj();const M=mData(),{ind,data,st}=M,dir=ind.dir;
   const ck=S.mind+'|'+S.pop+'|'+S.lvl;if(!JK[ck])JK[ck]=jenks(Object.values(data).filter(Boolean).map(v=>v[0]),5);const br=JK[ck];
   const pal=M.ctx?PALC:dir===-1?PALS:PAL;const cls=v=>v==null?-1:br.filter(b=>v>b).length;MS={M,br,pal,cls};
@@ -651,7 +652,7 @@ function rMap(){proj();const M=mData(),{ind,data,st}=M,dir=ind.dir;
   <div class="mx-zoom"><button id="mreset" class="fl" type="button" title="Start over: full state, default measure and population, county view, all areas, no layers"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>Reset map</button><button id="zre" class="fl" aria-label="Re-center the map" title="Re-center the map"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg></button><div class="fl zz"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
   <aside class="mx-drawer fl" id="mdr"></aside></div></section>`;
   $('main').innerHTML=h;
-  const svg=$('msvg');if(!VB)VB=[0,0,PRJ.W,PRJ.H];svg.setAttribute('viewBox',VB.join(' '));
+  const svg=$('msvg');if(!VB)VB=DEFVB();svg.setAttribute('viewBox',VB.join(' '));
   // ---- base layer
   let g=`<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#222" stroke-width="1.4" opacity=".55"/></pattern></defs>`;
   const rtOK=f=>S.rt==='all'||ctx[f].rural===S.rt;
@@ -667,8 +668,8 @@ function rMap(){proj();const M=mData(),{ind,data,st}=M,dir=ind.dir;
   const setVB=()=>{svg.setAttribute('viewBox',VB.join(' '))};
   let raf=0;const reDraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{drawPts();drawLegend()})};
   const zoomBy=(f,cx,cy)=>{if(cx==null){cx=VB[0]+VB[2]/2;cy=VB[1]+VB[3]/2}const nw=Math.min(PRJ.W*1.2,Math.max(40,VB[2]*f)),r=nw/VB[2];VB=[cx-(cx-VB[0])*r,cy-(cy-VB[1])*r,nw,nw*PRJ.H/PRJ.W];setVB();reDraw()};
-  $('zin').onclick=()=>zoomBy(0.66);$('zout').onclick=()=>zoomBy(1.5);$('zre').onclick=()=>{VB=[0,0,PRJ.W,PRJ.H];setVB();reDraw()};
-  $('mreset').onclick=()=>{Object.assign(S,{mind:'q26_12',pop:'w',lvl:'county',lay:{roads:true,water:true,towns:true},rt:'all',choro:true,bk:'',dc:false,selc:null,need:false});VB=[0,0,PRJ.W,PRJ.H];hideTip();rMap()};
+  $('zin').onclick=()=>zoomBy(0.66);$('zout').onclick=()=>zoomBy(1.5);$('zre').onclick=()=>{VB=DEFVB();setVB();reDraw()};
+  $('mreset').onclick=()=>{Object.assign(S,{mind:'q26_12',pop:'w',lvl:'county',lay:{roads:true,water:true,towns:true},rt:'all',choro:true,bk:'',dc:false,selc:null,need:false});VB=DEFVB();hideTip();rMap()};
   const toSvg=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
   svg.onwheel=e=>{e.preventDefault();const q=toSvg(e);zoomBy(e.deltaY<0?0.85:1.18,q.x,q.y)};
   svg.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,vb:VB.slice(),moved:false}};
