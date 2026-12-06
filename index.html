@@ -163,7 +163,7 @@ table.dt td.sec{background:#F1E3E6;font-weight:700;font-size:.82rem;color:var(--
 .mx-card{position:absolute;top:62px;left:12px;width:min(310px,calc(100% - 24px));padding:12px 14px;z-index:6;font-size:.88rem}
 .mx-card .ct{font-weight:750;font-size:1.05rem;padding-right:24px}
 .mx-card .cv{margin:8px 0 4px}
-.cres{max-height:min(46vh,420px);overflow-y:auto;margin-right:-6px;padding-right:6px}.cgrp{border-bottom:1px solid var(--grid)}.cgrp summary{display:grid;grid-template-columns:24px 1fr auto 10px;gap:8px;align-items:center;padding:5px 0;cursor:pointer;list-style:none;font-weight:650}.cgrp summary::-webkit-details-marker{display:none}.cgrp summary::after{content:'\25BE';font-size:.75rem;color:var(--muted)}.cgrp[open] summary::after{content:'\25B4'}.cgn{font-size:.74rem;font-weight:500;color:var(--muted);white-space:nowrap}.crl{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;padding:2px 0 2px 32px;font-size:.82rem;color:var(--text2)}.crl b{color:var(--text)}.crl.z{opacity:.55}.crl .lsw{width:14px;height:14px}.crw{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid var(--grid)}
+.cxl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid var(--grid)}.cxl .btn{font-size:.8rem;padding:5px 10px}.cres{max-height:min(46vh,420px);overflow-y:auto;margin-right:-6px;padding-right:6px}.cgrp{border-bottom:1px solid var(--grid)}.cgrp summary{display:grid;grid-template-columns:24px 1fr auto 10px;gap:8px;align-items:center;padding:5px 0;cursor:pointer;list-style:none;font-weight:650}.cgrp summary::-webkit-details-marker{display:none}.cgrp summary::after{content:'\25BE';font-size:.75rem;color:var(--muted)}.cgrp[open] summary::after{content:'\25B4'}.cgn{font-size:.74rem;font-weight:500;color:var(--muted);white-space:nowrap}.crl{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;padding:2px 0 2px 32px;font-size:.82rem;color:var(--text2)}.crl b{color:var(--text)}.crl.z{opacity:.55}.crl .lsw{width:14px;height:14px}.crw{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid var(--grid)}
 .mx-legend{position:absolute;left:12px;bottom:12px;max-width:min(380px,calc(100% - 430px));padding:9px 12px;z-index:4;font-size:.84rem}
 .mx.dc .mx-legend{max-width:min(420px,calc(100% - 150px))}
 .lgt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -775,8 +775,38 @@ function showCard(c){const C=$('mcard');if(!C)return;const o=D.map.ctx[c],M=MS.M
   C.innerHTML=`<button class="ibx" id="mcx" aria-label="Close">×</button><div class="ct">${esc(cName(c))} County</div><div class="small">${esc(o.region)} · ${esc(o.rural)} · ${fmt(o.w1844)} women 18–44</div>
    ${S.need?`<div class="cv">Maternity care: <b>${MODL[D.map.mod[c]-1]}</b></div>`:`<div class="cv">${esc(M.ind.label)}: <b>${v?pc(v[0]):'—'}</b>${v&&v[1]!=null?` <span class="small">(${pc(v[1],0)}–${pc(v[2],0)})</span>`:''}${M.st!=null?`<br><span class="small">Arkansas ${pc(M.st)}${v&&v[1]!=null?(v[1]>M.st?' · county is higher':v[2]<M.st?' · county is lower':' · not clearly different'):''}</span>`:''}</div>`}
    <div class="mlab" style="margin:8px 0 2px">Resources in the county</div><div class="small" style="margin-bottom:4px">Sites of each type. One place can appear in more than one row, so rows are not added up.</div><div class="cres">${rows}</div>
-   <div class="small" style="margin-top:4px">${o.ob===0?'<b>No OB-GYN practice location.</b> ':''}${o.pch?'Primary care shortage area. ':''}${o.mhh?'Mental health shortage area.':''}</div><div class="small" style="margin-top:4px">${(D.map.hv||{})[c]?'<b>Home visiting:</b> '+D.map.hv[c].map(esc).join(', '):'<b>No pregnancy or newborn home visiting program.</b>'}</div>`;
-  C.hidden=false;$('mcx').onclick=()=>{S.selc=null;rMap()}}
+   <div class="small" style="margin-top:4px">${o.ob===0?'<b>No OB-GYN practice location.</b> ':''}${o.pch?'Primary care shortage area. ':''}${o.mhh?'Mental health shortage area.':''}</div><div class="small" style="margin-top:4px">${(D.map.hv||{})[c]?'<b>Home visiting:</b> '+D.map.hv[c].map(esc).join(', '):'<b>No pregnancy or newborn home visiting program.</b>'}</div><div class="cxl"><button class="btn pri" id="mxl1" type="button">Download profile (Excel)</button><button class="lnk" id="mxla" type="button">All 75 counties</button></div>`;
+  C.hidden=false;$('mcx').onclick=()=>{S.selc=null;rMap()};$('mxl1').onclick=e=>xlProfiles([c],e.currentTarget);$('mxla').onclick=e=>xlProfiles(D.shapes.county.map(x=>x.id).sort(),e.currentTarget)}
+let XLP=null;function loadXL(){if(window.XLSX)return Promise.resolve();if(!XLP)XLP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>{XLP=null;no()};document.head.appendChild(s)});return XLP}
+async function xlProfiles(ids,btn){const t0=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='Preparing…'}
+  try{await loadXL()}catch(e){if(btn){btn.disabled=false;btn.textContent='Download failed, try again'}return}
+  const X=window.XLSX,ctx=D.map.ctx,nm=id=>cName(id)+' County',cmp=(v,st)=>v[1]==null||st==null?'':v[1]>st?'Higher than Arkansas':v[2]<st?'Lower than Arkansas':'Not clearly different';
+  const pctCols=(ws,cols,r0)=>{const R=X.utils.decode_range(ws['!ref']);for(let r=r0;r<=R.e.r;r++)cols.forEach(cc=>{const a=X.utils.encode_cell({r,c:cc});if(ws[a]&&typeof ws[a].v==='number')ws[a].z='0.0%'})};
+  const sheet=(rows,w,pc)=>{const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=w.map(x=>({wch:x}));if(pc)pctCols(ws,pc,1);return ws};
+  const one=ids.length===1,today=new Date().toISOString().slice(0,10);
+  const about=[['Arkansas Women\'s and Maternal Health Dashboard: '+(one?nm(ids[0])+' profile':'county profiles')],['Arkansas Health Equity and Access Lab (HEAL), University of Arkansas · womens.arkansasheal.org'],['Downloaded '+today],[],
+   ['Sheet','What it holds'],['Estimates','Model-based county estimates from the 2025 Arkansas Health Survey (multilevel regression and poststratification), with 95% intervals, for each population. "Wide interval" marks estimates to read with care.'],
+   ['County context','Population counts, March of Dimes maternity care access (2024 data), shortage areas, home visiting programs and community context measures. Community context measures describe all households, not women only; do not publish them by gender.'],
+   ['Resource counts','Number of sites of each type in the county. One place can appear in more than one type (for example a hospital that also delivers babies), so counts should not be added together.'],
+   ['Resource sites','Each resource site in the county, with its type and city. Sources are listed in the dashboard\'s About tab.']];
+  const est=[['County','FIPS','Population','Measure','Estimate','Lower 95%','Upper 95%','Arkansas','Compared with Arkansas','Wide interval']];
+  ids.forEach(id=>Object.keys(POPL).forEach(p=>D.map.ind.forEach(i=>{const v=((D.map.cty[p]||{})[i.k]||{})[id],st=(D.map.state[p]||{})[i.k];if(!v)return;est.push([nm(id),id,POPL[p],i.label,v[0],v[1],v[2],st??'',cmp(v,st),v[3]?'Yes':''])})));
+  const cx=(k,id)=>{const m=D.ctxm[k];return m&&m.cty&&m.cty[id]!=null?m.cty[id]:''};
+  const ctxR=[['County','FIPS','Region','Rural or urban','Women 18+','Women 18–44','Mothers 18–44','Single mothers 18–44','Maternity care access (March of Dimes)','OB-GYN practice location','Primary care shortage area','Mental health shortage area','Pregnancy or newborn home visiting','Housing cost burden','Renter cost burden','Households below ALICE threshold','Households without a vehicle']];
+  ids.forEach(id=>{const o=ctx[id];ctxR.push([nm(id),id,o.region,o.rural,o.w18??'',o.w1844??'',o.mo??'',o.sm??'',D.map.mod&&D.map.mod[id]?MODL[D.map.mod[id]-1]:'',o.ob===0?'None':'Yes',o.pch?'Yes':'No',o.mhh?'Yes':'No',((D.map.hv||{})[id]||[]).join('; ')||'None',cx('hcb',id),cx('rcb',id),o.alice!=null?o.alice/100:'',cx('noveh',id)])});
+  const types=BK.filter(b=>b.k!=='map').flatMap(b=>b.ls.filter(([k])=>LYR[k]&&LYR[k].sh!=='hatch'&&LYR[k].sh!=='hatch2').map(([k,l])=>[b,k,l]));
+  const cnt=[['County','FIPS',...types.map(([b,k,l])=>l)]];ids.forEach(id=>cnt.push([nm(id),id,...types.map(([b,k])=>cntBy(k)[id]||0)]));
+  const sites=[['County','FIPS','Group','Type','Name','City','Details']];
+  ids.forEach(id=>types.forEach(([b,k,l])=>lyPts(k).filter(p=>p[5]===id).forEach(p=>sites.push([nm(id),id,b.l,l,p[2],p[3],p[4]||'']))));
+  const wb=X.utils.book_new();
+  X.utils.book_append_sheet(wb,sheet(about,[22,120]),'About');
+  X.utils.book_append_sheet(wb,sheet(est,[20,8,20,30,10,10,10,10,22,12],[4,5,6,7]),'Estimates');
+  X.utils.book_append_sheet(wb,sheet(ctxR,[20,8,12,12,11,11,13,16,30,14,14,14,40,14,14,16,16],[13,14,15,16]),'County context');
+  if(one){const T=[['Resource type','Group','Sites in county']];types.forEach(([b,k,l])=>T.push([l,b.l,cntBy(k)[ids[0]]||0]));X.utils.book_append_sheet(wb,sheet(T,[48,40,14]),'Resource counts')}
+  else X.utils.book_append_sheet(wb,sheet(cnt,[20,8,...types.map(()=>14)]),'Resource counts');
+  X.utils.book_append_sheet(wb,sheet(sites,[20,8,34,40,50,18,60]),'Resource sites');
+  X.writeFile(wb,one?cName(ids[0]).replace(/[^A-Za-z]+/g,'_')+'_County_Profile_WMH.xlsx':'Arkansas_County_Profiles_WMH.xlsx');
+  if(btn){btn.disabled=false;btn.textContent=t0}}
 const MODC=['#7A1631','#D6604D','#F4A582','#F1EEE8'],MODL=['Maternity care desert','Low access','Moderate access','Full access'];
 function exNeed(){const ctx=D.map.ctx,mod=D.map.mod,ids=k=>Object.keys(mod).filter(c=>mod[c]===k);
   const ds=ids(1),lim=[...ids(2),...ids(3)],nw=ds.reduce((s,c)=>s+ctx[c].w1844,0),nl=lim.reduce((s,c)=>s+ctx[c].w1844,0),tot=Object.values(ctx).reduce((s,o)=>s+o.w1844,0);
