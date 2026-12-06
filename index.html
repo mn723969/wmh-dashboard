@@ -22,7 +22,7 @@ body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica
 .h1b{display:block}
 .hsub{font-size:.95rem;color:#F6EDEF;letter-spacing:.02em;margin-top:4px}
 @media (max-width:600px){.hrow{gap:12px}.htx{border-left:0;padding-left:0;flex-basis:100%}}
-.hdr img{height:60px;width:auto;display:block}
+.hdr img{height:60px;width:auto;display:block}.logolink{display:block;border-radius:4px;transition:opacity .15s}.logolink:hover{opacity:.85}.logolink:focus-visible{outline:2px solid #FFF;outline-offset:4px}
 .hdr h1{font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.1;letter-spacing:-.01em;margin:0;font-weight:750}
 .tabsband{background:#46464A}
 .tabs{display:flex;gap:2px;overflow-x:auto;padding-top:8px}
@@ -257,7 +257,7 @@ table.dt td.sec{background:#F1E3E6;font-weight:700;font-size:.82rem;color:var(--
 </style>
 
 <header class="hdr"><div class="wrap hrow">
-<img id="logo" alt="HEAL, Arkansas Health Equity and Access Lab">
+<a class="logolink" href="https://uaheal.uark.edu/" target="_blank" rel="noopener" title="Visit the Arkansas Health Equity and Access Lab (HEAL) website"><img id="logo" alt="HEAL, Arkansas Health Equity and Access Lab — visit the HEAL website"></a>
 <div class="htx"><h1>Arkansas Women's and Maternal Health<span class="h1b">Dashboard</span></h1></div>
 </div></header>
 <nav class="tabsband"><div class="wrap tabs" role="tablist" id="tabs"></div></nav>
